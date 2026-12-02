@@ -90,6 +90,7 @@ Open `http://127.0.0.1:8000/docs` to explore and test the API.
 | GET    | `/`                | Check API status                        |
 | GET    | `/stocks`          | Retrieve available stocks               |
 | GET    | `/stocks/{ticker}` | Retrieve historical prices for a ticker |
+| GET    | `/pipeline-runs`   | Retrieve recent pipeline run history    |
 
 Example: `GET /stocks/AAPL?limit=5` returns up to five recent daily price records for Apple.
 

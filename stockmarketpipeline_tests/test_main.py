@@ -45,3 +45,16 @@ def test_invalid_limit():
     response = client.get("/stocks/AAPL?limit=500")
 
     assert response.status_code == 400
+
+
+def test_pipeline_runs():
+    response = client.get("/pipeline-runs?limit=5")
+
+    assert response.status_code == 200
+    assert len(response.json()) <= 5
+
+
+def test_pipeline_runs_invalid_limit():
+    response = client.get("/pipeline-runs?limit=0")
+
+    assert response.status_code == 400

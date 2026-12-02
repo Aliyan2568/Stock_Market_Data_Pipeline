@@ -51,3 +51,26 @@ def get_stock_prices(ticker: str, limit: int = 30):
         )
 
     return [dict(row) for row in rows]
+
+
+@app.get("/pipeline-runs")
+def get_pipeline_runs(limit: int = 10):
+    if limit < 1 or limit > 100:
+        raise HTTPException(
+            status_code=400,
+            detail="Limit must be between 1 and 100"
+        )
+
+    with engine.connect() as connection:
+        result = connection.execute(
+            text("""
+                SELECT run_id, started_at, finished_at, status,
+                       records_processed, error_message
+                FROM pipeline_runs
+                ORDER BY started_at DESC
+                LIMIT :limit
+            """),
+            {"limit": limit}
+        )
+
+        return [dict(row) for row in result.mappings().all()]
