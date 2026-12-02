@@ -31,6 +31,7 @@ stock-market-data-pipeline/
     main.py
     requirements.txt
     .gitignore
+    .env.example
     stockmarketpipeline_tests/
          test_main.py
 
@@ -54,7 +55,7 @@ python -m pip install -r requirements.txt
 
 # 4. Configure environment variables
 
-Create a `.env` file in the project root:
+Copy `.env.example` to `.env` in the project root and fill in your values:
 
 DB_USER=postgres
 DB_PASSWORD=your_postgres_password
