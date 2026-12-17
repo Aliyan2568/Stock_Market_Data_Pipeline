@@ -57,3 +57,15 @@ def test_health():
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok", "database": "ok"}
+
+def test_latest_price():
+    response = client.get("/stocks/aapl/latest")
+
+    assert response.status_code == 200
+    assert response.json()["ticker"] == "AAPL"
+    assert "close_price" in response.json()
+
+def test_latest_price_unknown_stock():
+    response = client.get("/stocks/NOTASTOCK/latest")
+
+    assert response.status_code == 404

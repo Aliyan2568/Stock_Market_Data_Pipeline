@@ -64,6 +64,31 @@ def get_stock_prices(ticker: str, limit: int = 30):
     return [dict(row) for row in rows]
 
 
+@app.get("/stocks/{ticker}/latest")
+def get_latest_price(ticker: str):
+    with engine.connect() as connection:
+        row = connection.execute(
+            text("""
+                SELECT s.ticker, d.trade_date, d.open_price,
+                       d.high_price, d.low_price, d.close_price, d.volume
+                FROM daily_prices d
+                JOIN stocks s ON s.stock_id = d.stock_id
+                WHERE s.ticker = :ticker
+                ORDER BY d.trade_date DESC
+                LIMIT 1
+            """),
+            {"ticker": ticker.upper()}
+        ).mappings().first()
+
+    if row is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Stock not found or no price data available"
+        )
+
+    return dict(row)
+
+
 @app.get("/pipeline-runs")
 def get_pipeline_runs(limit: int = 10):
     if limit < 1 or limit > 100:
