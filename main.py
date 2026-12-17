@@ -9,6 +9,16 @@ app = FastAPI(title="Stock Market Data API")
 def home():
     return {"message": "Stock Market Data API is running"}
 
+@app.get("/health")
+def health():
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+    except Exception:
+        raise HTTPException(status_code=503, detail="Database unavailable")
+
+    return {"status": "ok", "database": "ok"}
+
 @app.get("/stocks")
 def get_stocks():
     with engine.connect() as connection:

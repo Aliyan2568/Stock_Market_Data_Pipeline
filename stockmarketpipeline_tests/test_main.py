@@ -51,3 +51,9 @@ def test_pipeline_runs_invalid_limit():
     response = client.get("/pipeline-runs?limit=0")
 
     assert response.status_code == 400
+
+def test_health():
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok", "database": "ok"}
