@@ -110,3 +110,22 @@ def get_pipeline_runs(limit: int = 10):
         )
 
         return [dict(row) for row in result.mappings().all()]
+
+
+@app.get("/pipeline-runs/latest")
+def get_latest_pipeline_run():
+    with engine.connect() as connection:
+        row = connection.execute(
+            text("""
+                SELECT run_id, started_at, finished_at, status,
+                       records_processed, error_message
+                FROM pipeline_runs
+                ORDER BY started_at DESC
+                LIMIT 1
+            """)
+        ).mappings().first()
+
+    if row is None:
+        raise HTTPException(status_code=404, detail="No pipeline runs found")
+
+    return dict(row)

@@ -69,3 +69,10 @@ def test_latest_price_unknown_stock():
     response = client.get("/stocks/NOTASTOCK/latest")
 
     assert response.status_code == 404
+
+def test_latest_pipeline_run():
+    response = client.get("/pipeline-runs/latest")
+
+    assert response.status_code == 200
+    assert "run_id" in response.json()
+    assert "status" in response.json()
