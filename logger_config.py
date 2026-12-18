@@ -1,3 +1,5 @@
+"""Logging setup shared by the pipeline: writes to pipeline.log and the console."""
+
 import logging
 
 logging.basicConfig(

@@ -1,3 +1,5 @@
+"""Database engine built from the DB_* settings in the .env file."""
+
 import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
